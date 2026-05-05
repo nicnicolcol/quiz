@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Urinalysis 200-Item Quiz</title>
+  <style>
+    body { font-family: Arial; background: #f4f4f4; padding: 20px; }
+    .container { max-width: 800px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+    .question { font-size: 20px; margin-bottom: 10px; }
+    .option { padding: 10px; margin: 5px 0; background: #eee; cursor: pointer; border-radius: 5px; }
+    .option:hover { background: #ddd; }
+    .correct { background: #4CAF50 !important; color: white; }
+    .wrong { background: #F44336 !important; color: white; }
+    #nextBtn { margin-top: 15px; padding: 10px 20px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Urinalysis Quiz (200 Items)</h2>
+  <p id="progress"></p>
+  <div id="question"></div>
+  <div id="options"></div>
+  <button id="nextBtn">Next</button>
+  <h3 id="score"></h3>
+</div>
+
+<script>
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+const quiz = [
+
+/* ===== LOTS (1–20) ===== */
+
+{
+q: "What is the primary purpose of urinalysis?",
+options: ["Diagnose lung disease", "Detect urinary/systemic diseases", "Measure BP", "Evaluate heart rate"],
+answer: 1
+},
+
+{
+q: "Which urinalysis uses reagent strips?",
+options: ["Microscopic", "Dipstick", "Culture", "Cytology"],
+answer: 1
+},
+
+{
+q: "Normal urine output per day?",
+options: ["100–300 mL", "600–2000 mL", "3000–5000 mL", "50–100 mL"],
+answer: 1
+},
+
+{
+q: "Functional unit of kidney?",
+options: ["Glomerulus", "Nephron", "Ureter", "Pelvis"],
+answer: 1
+},
+
+{
+q: "Nephron for urine concentration?",
+options: ["Cortical", "Juxtamedullary", "Distal", "Loop"],
+answer: 1
+},
+
+{
+q: "Glomerular filtration filters:",
+options: ["Proteins", "Blood cells", "Small solutes", "Hormones"],
+answer: 2
+},
+
+{
+q: "Normal urine color pigment?",
+options: ["Hemoglobin", "Urochrome", "Bilirubin", "Protein"],
+answer: 1
+},
+
+{
+q: "Pink pigment in urine?",
+options: ["Urobilin", "Uroerythrin", "Bilirubin", "Hemoglobin"],
+answer: 1
+},
+
+{
+q: "Cloudy urine indicates:",
+options: ["Hydration", "Formed elements", "Low pH", "Normal"],
+answer: 1
+},
+
+{
+q: "Specific gravity measures:",
+options: ["pH", "Density vs water", "Protein", "Glucose"],
+answer: 1
+},
+
+{
+q: "Normal SG range:",
+options: ["1.000–1.005", "1.002–1.035", "1.040–1.060", "1.100–1.200"],
+answer: 1
+},
+
+{
+q: "Polyuria means:",
+options: ["Low urine", "No urine", "Excess urine", "Night urination"],
+answer: 2
+},
+
+{
+q: "Anuria is:",
+options: ["<100 mL/day", ">2000 mL", "Normal", "Night output"],
+answer: 0
+},
+
+{
+q: "Oliguria is:",
+options: ["<400 mL/day", ">2000 mL", "Normal", "Night urination"],
+answer: 0
+},
+
+{
+q: "Main determinant of urine volume:",
+options: ["Diet", "Hydration", "Age", "Gender"],
+answer: 1
+},
+
+{
+q: "Fruity odor indicates:",
+options: ["UTI", "Ketones", "Protein", "Ammonia"],
+answer: 1
+},
+
+{
+q: "Ammonia odor indicates:",
+options: ["Ketones", "Bacteria", "Protein", "Glucose"],
+answer: 1
+},
+
+{
+q: "Glomerulus filters based on:",
+options: ["Color", "Size", "pH", "Odor"],
+answer: 1
+},
+
+{
+q: "RAAS responds to:",
+options: ["High BP", "Low BP", "Protein", "Glucose"],
+answer: 1
+},
+
+{
+q: "ADH controls:",
+options: ["Protein", "Water balance", "Glucose", "pH"],
+answer: 1
+},
+
+/* ===== HOTS (21–40) ===== */
+
+{
+q: "A patient with high SG and dehydration likely has:",
+options: ["Diabetes insipidus", "Dehydration", "Renal failure", "UTI"],
+answer: 1
+},
+
+{
+q: "Cloudy red urine suggests:",
+options: ["Hemoglobinuria", "Hematuria", "Myoglobinuria", "Normal"],
+answer: 1
+},
+
+{
+q: "Clear red urine suggests:",
+options: ["Hematuria", "Hemoglobinuria", "UTI", "Proteinuria"],
+answer: 1
+},
+
+{
+q: "Low SG (1.005) suggests:",
+options: ["Dehydration", "Diabetes insipidus", "CHF", "UTI"],
+answer: 1
+},
+
+{
+q: "High SG (>1.030) suggests:",
+options: ["Overhydration", "Dehydration", "Low protein", "Normal"],
+answer: 1
+},
+
+{
+q: "Blue-green urine indicates:",
+options: ["UTI (Pseudomonas)", "Protein", "Glucose", "Normal"],
+answer: 0
+},
+
+{
+q: "Dark orange urine with foam indicates:",
+options: ["Protein", "Bilirubin", "Glucose", "Ketones"],
+answer: 1
+},
+
+{
+q: "Refrigerated urine forming pink sediment is:",
+options: ["Protein", "Uroerythrin", "Glucose", "Blood"],
+answer: 1
+},
+
+{
+q: "RAAS activation leads to:",
+options: ["Lower BP", "Higher BP", "No change", "Protein loss"],
+answer: 1
+},
+
+{
+q: "Renal threshold of glucose exceeded leads to:",
+options: ["Proteinuria", "Glycosuria", "Hematuria", "Ketones"],
+answer: 1
+},
+
+{
+q: "If urine is very dilute, ADH is:",
+options: ["High", "Low", "Normal", "Absent"],
+answer: 1
+},
+
+{
+q: "Turbidity caused by bacteria suggests:",
+options: ["Normal", "Infection", "Hydration", "Diet"],
+answer: 1
+},
+
+{
+q: "Red urine after eating beets is:",
+options: ["Pathologic", "Non-pathologic", "Infection", "Renal failure"],
+answer: 1
+},
+
+{
+q: "High urine volume + low SG suggests:",
+options: ["Diabetes insipidus", "CHF", "UTI", "Proteinuria"],
+answer: 0
+},
+
+{
+q: "Presence of bilirubin indicates:",
+options: ["Kidney disease", "Liver disease", "Lung disease", "Heart disease"],
+answer: 1
+},
+
+{
+q: "Cola-colored urine suggests:",
+options: ["Myoglobinuria", "Glucose", "Protein", "Normal"],
+answer: 0
+},
+
+{
+q: "Standing urine becomes cloudy due to:",
+options: ["Protein", "Bacteria growth", "Glucose", "Ketones"],
+answer: 1
+},
+
+{
+q: "Tubular reabsorption failure causes:",
+options: ["Loss of nutrients", "More filtration", "Less urine", "No effect"],
+answer: 0
+},
+
+{
+q: "Filtration barrier prevents:",
+options: ["Water", "Glucose", "Proteins", "Electrolytes"],
+answer: 2
+},
+
+{
+q: "Main function of tubular secretion:",
+options: ["Reabsorb glucose", "Remove waste", "Filter blood", "Store urine"],
+answer: 1
+},
+
+{
+q: "The average number of nephrons per kidney is:",
+options: ["100,000","500,000","1–1.5 million","5 million"],
+answer: 2
+},
+{
+q: "Cortical nephrons primarily function in:",
+options: ["Concentration of urine","Waste removal and reabsorption","Hormone secretion","Blood storage"],
+answer: 1
+},
+{
+q: "Juxtamedullary nephrons are located mainly in the:",
+options: ["Cortex","Medulla","Pelvis","Ureter"],
+answer: 1
+},
+{
+q: "Renal blood flow is approximately:",
+options: ["500 mL/min","800 mL/min","1200 mL/min","2000 mL/min"],
+answer: 2
+},
+{
+q: "Glomerular filtration allows passage of substances with MW less than:",
+options: ["10,000","30,000","70,000","100,000"],
+answer: 2
+},
+{
+q: "Large proteins are normally:",
+options: ["Filtered","Reabsorbed","Prevented from filtering","Secreted"],
+answer: 2
+},
+{
+q: "Hydrostatic pressure refers to:",
+options: ["Pull of proteins","Pressure exerted by water","Osmotic balance","Hormonal control"],
+answer: 1
+},
+{
+q: "Oncotic pressure is caused by:",
+options: ["Water","Electrolytes","Plasma proteins","Hormones"],
+answer: 2
+},
+{
+q: "RAAS is activated by:",
+options: ["High glucose","High BP","Low BP","High protein"],
+answer: 2
+},
+{
+q: "Tubular reabsorption mainly occurs in the:",
+options: ["Glomerulus","Tubules","Ureter","Bladder"],
+answer: 1
+},
+{
+q: "Active transport requires:",
+options: ["No energy","ATP","Light","Heat"],
+answer: 1
+},
+{
+q: "Passive transport requires:",
+options: ["ATP","Carrier proteins only","Gradient","Hormones"],
+answer: 2
+},
+{
+q: "Renal threshold refers to:",
+options: ["Max filtration","Max secretion","Limit of reabsorption","Blood pressure"],
+answer: 2
+},
+{
+q: "Renal threshold of glucose is:",
+options: ["50–100 mg/dL","100–120 mg/dL","160–180 mg/dL","200–250 mg/dL"],
+answer: 2
+},
+{
+q: "ADH increases:",
+options: ["Urine volume","Blood volume","Glucose","Protein"],
+answer: 1
+},
+{
+q: "Tubular secretion removes:",
+options: ["Water","Glucose","Waste and drugs","Oxygen"],
+answer: 2
+},
+{
+q: "Urea is eliminated through:",
+options: ["Reabsorption","Secretion","Filtration","Both secretion and filtration"],
+answer: 3
+},
+{
+q: "Creatinine is primarily used to assess:",
+options: ["Liver function","Kidney function","Lung function","Heart function"],
+answer: 1
+},
+{
+q: "Clearance test evaluates:",
+options: ["Secretion","Filtration ability","Reabsorption","Volume"],
+answer: 1
+},
+{
+q: "Gold standard for GFR measurement is:",
+options: ["Urea","Creatinine","Inulin","Glucose"],
+answer: 2
+},
+{
+q: "Specific gravity of 1.010 suggests:",
+options: ["Hypersthenuria","Hyposthenuria","Isosthenuria","Normal"],
+answer: 2
+},
+{
+q: "Hyposthenuria means:",
+options: ["High SG","Low SG","Normal SG","Variable SG"],
+answer: 1
+},
+{
+q: "Hypersthenuria means:",
+options: ["Low SG","High SG","Normal SG","Constant SG"],
+answer: 1
+},
+{
+q: "Urinometer requires:",
+options: ["1–2 drops","5 mL","15 mL","50 mL"],
+answer: 2
+},
+{
+q: "Refractometer uses:",
+options: ["Density","Light refraction","Pressure","Heat"],
+answer: 1
+},
+{
+q: "Normal 24-hour urine SG:",
+options: ["1.000–1.005","1.015–1.025","1.030–1.040","1.050–1.060"],
+answer: 1
+},
+{
+q: "Polyuria is defined as:",
+options: ["More than 2000 mL/day","More than 2500 mL/day","More than 3000 mL/day","More than 4000 mL/day"],
+answer: 1
+},
+{
+q: "Oliguria is:",
+options: ["Less than 100 mL/day","Less than 200 mL/day","Less than 400 mL/day","Less than 500 mL/day"],
+answer: 2
+},
+{
+q: "Anuria is:",
+options: ["Less than 100 mL/day","Less than 200 mL/day","Less than 300 mL/day","Less than 400 mL/day"],
+answer: 0
+},
+{
+q: "Urobilin gives urine:",
+options: ["Yellow color","Orange-brown color","Blue color","Green color"],
+answer: 1
+},
+{
+q: "Bilirubin produces:",
+options: ["Yellow foam","Red urine","Blue urine","Clear urine"],
+answer: 0
+},
+{
+q: "Hematuria urine is:",
+options: ["Red and clear","Red and cloudy","Yellow","Green"],
+answer: 1
+},
+{
+q: "Hemoglobinuria urine is:",
+options: ["Red and cloudy","Red and clear","Blue","Yellow"],
+answer: 1
+},
+{
+q: "Myoglobinuria indicates:",
+options: ["Kidney disease","Muscle damage","Liver disease","Infection"],
+answer: 1
+},
+{
+q: "Blue-green urine may indicate:",
+options: ["Diabetes","Infection","Pseudomonas","Protein"],
+answer: 2
+},
+{
+q: "Turbidity can be caused by:",
+options: ["RBCs","WBCs","Bacteria","All of the above"],
+answer: 3
+},
+{
+q: "Nonpathologic turbidity includes:",
+options: ["Bacteria","WBC","Mucus","RBC"],
+answer: 2
+},
+{
+q: "Refrigerated urine forms:",
+options: ["RBCs","Amorphous urates","Glucose","Protein"],
+answer: 1
+},
+{
+q: "White precipitate in alkaline urine is:",
+options: ["Urates","Phosphates","Glucose","Protein"],
+answer: 1
+},
+{
+q: "Odor is usually:",
+options: ["Diagnostic","Not clinically significant","Always abnormal","Required"],
+answer: 1
+},
+{
+q: "A patient with low SG and high urine volume likely has:",
+options: ["Dehydration","Diabetes insipidus","CHF","UTI"],
+answer: 1
+},
+{
+q: "High SG with low urine output indicates:",
+options: ["Overhydration","Dehydration","Infection","Diabetes insipidus"],
+answer: 1
+},
+{
+q: "Yellow foam after shaking urine suggests:",
+options: ["Protein","Bilirubin","Glucose","RBCs"],
+answer: 1
+},
+{
+q: "No foam but dark urine suggests:",
+options: ["Bilirubin","Urobilin","Protein","RBC"],
+answer: 1
+},
+{
+q: "If glucose exceeds renal threshold:",
+options: ["Reabsorbed","Appears in urine","Stored","Destroyed"],
+answer: 1
+},
+{
+q: "Tubular damage first affects:",
+options: ["Filtration","Reabsorption","Secretion","Excretion"],
+answer: 1
+},
+{
+q: "Cloudy urine that clears after warming indicates:",
+options: ["Phosphates","Urates","RBCs","Bacteria"],
+answer: 1
+},
+{
+q: "Cloudy urine that clears with acid indicates:",
+options: ["Urates","Phosphates","Protein","Glucose"],
+answer: 1
+},
+{
+q: "Increased ADH results in:",
+options: ["Dilute urine","Concentrated urine","More glucose","More protein"],
+answer: 1
+},
+{
+q: "Low ADH leads to:",
+options: ["Concentrated urine","Dilute urine","High protein","Low volume"],
+answer: 1
+},
+{
+q: "Presence of RBCs + cloudy urine suggests:",
+options: ["Hemoglobinuria","Hematuria","Myoglobinuria","Proteinuria"],
+answer: 1
+},
+{
+q: "Clear red urine indicates:",
+options: ["RBCs intact","RBCs destroyed","Protein","Infection"],
+answer: 1
+},
+{
+q: "Standing urine becomes cloudy due to:",
+options: ["Protein","Bacterial growth","Glucose","Ketones"],
+answer: 1
+},
+{
+q: "Cola-colored urine suggests:",
+options: ["Glucose","Myoglobin","Protein","Ketones"],
+answer: 1
+},
+{
+q: "Increased RAAS leads to:",
+options: ["Decreased BP","Increased BP","No effect","Protein loss"],
+answer: 1
+},
+{
+q: "Loss of reabsorption leads to:",
+options: ["Nutrient retention","Nutrient loss in urine","No change","Lower filtration"],
+answer: 1
+},
+{
+q: "Protein in urine suggests:",
+options: ["Normal","Glomerular damage","Hydration","Diet"],
+answer: 1
+},
+{
+q: "High SG due to contrast media is:",
+options: ["True concentration","False elevation","Infection","Proteinuria"],
+answer: 1
+},
+{
+q: "Very concentrated urine in a hydrated patient suggests:",
+options: ["Normal","Interference or error","Infection","Diabetes"],
+answer: 1
+},
+{
+q: "Low urine output with kidney damage suggests:",
+options: ["Polyuria","Oliguria or anuria","Normal","Infection"],
+answer: 1
+},
+
+{
+q: "Urine that turns dark upon standing may indicate:",
+options: ["Glucose","Protein","Porphyria","Ketones"],
+answer: 2
+},
+{
+q: "Port wine-colored urine is associated with:",
+options: ["UTI","Porphyria","Diabetes","Proteinuria"],
+answer: 1
+},
+{
+q: "Black urine that darkens after standing suggests:",
+options: ["Hemoglobin","Melanin","Glucose","Ketones"],
+answer: 1
+},
+{
+q: "Alkaptonuria is caused by:",
+options: ["Glucose excess","Protein loss","Homogentisic acid accumulation","Ketones"],
+answer: 2
+},
+{
+q: "Urine that smells fruity indicates:",
+options: ["UTI","Ketones","Protein","Bacteria"],
+answer: 1
+},
+{
+q: "Ammonia odor in urine suggests:",
+options: ["Ketones","Protein","Bacterial decomposition","Glucose"],
+answer: 2
+},
+{
+q: "Maple syrup odor indicates:",
+options: ["Diabetes","Maple syrup urine disease","UTI","Proteinuria"],
+answer: 1
+},
+{
+q: "Mousy odor in urine suggests:",
+options: ["Phenylketonuria","Diabetes","UTI","Kidney failure"],
+answer: 0
+},
+{
+q: "Foul-smelling urine is commonly due to:",
+options: ["Glucose","Bacteria","Protein","Ketones"],
+answer: 1
+},
+{
+q: "Urine clarity is assessed by:",
+options: ["Microscope","Smell","Visual inspection","Temperature"],
+answer: 2
+},
+{
+q: "Clear urine is always normal:",
+options: ["True","False","Sometimes","Rarely"],
+answer: 1
+},
+{
+q: "Cloudy urine must be confirmed by:",
+options: ["Odor test","Chemical test","Microscopy","Temperature"],
+answer: 2
+},
+{
+q: "Turbidity due to bacteria indicates:",
+options: ["Normal","Infection","Diet","Hydration"],
+answer: 1
+},
+{
+q: "Turbidity due to mucus is:",
+options: ["Pathologic","Nonpathologic","Infectious","Severe"],
+answer: 1
+},
+{
+q: "Squamous epithelial cells indicate:",
+options: ["Kidney disease","Contamination","Infection","Proteinuria"],
+answer: 1
+},
+{
+q: "Radiographic contrast media affects:",
+options: ["pH","SG","Color","Odor"],
+answer: 1
+},
+{
+q: "Protein correction in SG measurement is:",
+options: ["+0.003","-0.003","+0.004","-0.004"],
+answer: 1
+},
+{
+q: "Glucose correction in SG measurement is:",
+options: ["+0.004","-0.004","+0.003","-0.003"],
+answer: 1
+},
+{
+q: "Temperature correction in urinometer is:",
+options: ["+0.001 per 3°C","+0.002 per 3°C","-0.001 per 3°C","No correction"],
+answer: 0
+},
+{
+q: "Osmolality measures:",
+options: ["Density","Particle concentration","Protein","Glucose"],
+answer: 1
+},
+{
+q: "Osmolality is not affected by:",
+options: ["Particles","Water","High molecular weight substances","Temperature"],
+answer: 2
+},
+{
+q: "Specific gravity is affected by:",
+options: ["Particle number only","Particle size and number","Water only","Temperature only"],
+answer: 1
+},
+{
+q: "Normal osmolality range is:",
+options: ["100–300","500–850","900–1200","1200–1500"],
+answer: 1
+},
+{
+q: "Polyuria can be caused by:",
+options: ["Dehydration","Diabetes mellitus","Low intake","Burns"],
+answer: 1
+},
+{
+q: "Oliguria may result from:",
+options: ["Overhydration","Dehydration","Exercise","Diet"],
+answer: 1
+},
+{
+q: "Anuria suggests:",
+options: ["Normal","Severe kidney damage","Hydration","Diet"],
+answer: 1
+},
+{
+q: "Nocturia means:",
+options: ["Day urination","Night urination","No urine","Excess urine"],
+answer: 1
+},
+{
+q: "First morning urine is best for:",
+options: ["Random testing","Routine analysis","Culture and concentration","Odor"],
+answer: 2
+},
+{
+q: "Random urine is used for:",
+options: ["Culture","Drug screening","24-hour analysis","Protein"],
+answer: 1
+},
+{
+q: "24-hour urine collection is used to:",
+options: ["Check color","Measure total excretion","Check odor","Microscopy"],
+answer: 1
+},
+{
+q: "Suprapubic aspiration is used for:",
+options: ["Routine test","Sterile collection","Volume measurement","Odor"],
+answer: 1
+},
+{
+q: "Catheterized urine is often:",
+options: ["Sterile","Contaminated","Dilute","Concentrated"],
+answer: 1
+},
+{
+q: "Urine should be analyzed within:",
+options: ["1 hour","2 hours","5 hours","24 hours"],
+answer: 1
+},
+{
+q: "Delay in analysis causes:",
+options: ["Improvement","Deterioration","No change","Clarity"],
+answer: 1
+},
+{
+q: "Minimum labeling includes:",
+options: ["Name only","Date only","Name, date, time","Color"],
+answer: 2
+},
+{
+q: "Urine container should be:",
+options: ["Narrow","Wide-mouthed","Open","Glass only"],
+answer: 1
+},
+{
+q: "Minimum volume required:",
+options: ["10 mL","20 mL","30 mL","50 mL"],
+answer: 2
+},
+{
+q: "Dipstick urinalysis measures:",
+options: ["Microscopy","Chemistry","Volume","Odor"],
+answer: 1
+},
+{
+q: "Routine urinalysis includes:",
+options: ["Chemistry only","Microscopy only","Both","None"],
+answer: 2
+},
+{
+q: "Microscopic exam detects:",
+options: ["Color","Cells","Odor","Volume"],
+answer: 1
+},
+{
+q: "Hematuria refers to:",
+options: ["Protein","Blood in urine","Glucose","Ketones"],
+answer: 1
+},
+{
+q: "Pyuria refers to:",
+options: ["Protein","WBCs","Glucose","RBCs"],
+answer: 1
+},
+{
+q: "Bacteriuria refers to:",
+options: ["Protein","Bacteria","Glucose","Cells"],
+answer: 1
+},
+{
+q: "Crystalluria refers to:",
+options: ["Cells","Crystals","Protein","Glucose"],
+answer: 1
+},
+{
+q: "Cylindruria refers to:",
+options: ["Cells","Casts","Protein","Glucose"],
+answer: 1
+},
+{
+q: "Sediment exam requires:",
+options: ["Heating","Centrifugation","Cooling","Mixing"],
+answer: 1
+},
+{
+q: "RCF depends on:",
+options: ["Color","RPM and radius","pH","Volume"],
+answer: 1
+},
+{
+q: "Incorrect RCF formula includes:",
+options: ["11.2 factor","1.12 factor","Radius","RPM"],
+answer: 1
+},
+{
+q: "Kidneys receive what % of cardiac output:",
+options: ["10%","15%","25%","40%"],
+answer: 2
+},
+{
+q: "Urine formation formula is:",
+options: ["F + S + R","F + S - R","F - S + R","F only"],
+answer: 1
+},
+{
+q: "Filtration produces:",
+options: ["Urine","Filtrate","Blood","Cells"],
+answer: 1
+},
+{
+q: "Reabsorption returns substances to:",
+options: ["Urine","Blood","Tubules","Bladder"],
+answer: 1
+},
+{
+q: "Secretion moves substances into:",
+options: ["Blood","Filtrate","Cells","Glomerulus"],
+answer: 1
+},
+{
+q: "Acid-base balance is regulated by:",
+options: ["Liver","Kidneys","Lungs","Heart"],
+answer: 1
+},
+{
+q: "EPO is produced by:",
+options: ["Liver","Kidney","Heart","Lungs"],
+answer: 1
+},
+{
+q: "Renin regulates:",
+options: ["Glucose","Blood pressure","Protein","pH"],
+answer: 1
+},
+{
+q: "Vitamin D activation occurs in:",
+options: ["Liver","Kidney","Heart","Lungs"],
+answer: 1
+},
+{
+q: "Increased turbidity + bacteria suggests:",
+options: ["Normal","UTI","Diet","Exercise"],
+answer: 1
+},
+{
+q: "Clear urine + RBCs absent suggests:",
+options: ["Normal","Hemoglobinuria","Infection","Protein"],
+answer: 1
+},
+{
+q: "Pink urine after eating beets is:",
+options: ["Pathologic","Nonpathologic","Severe","Infectious"],
+answer: 1
+},
+{
+q: "Blue urine from drugs is:",
+options: ["Pathologic","Nonpathologic","Severe","Infectious"],
+answer: 1
+},
+{
+q: "Green urine suggests infection by:",
+options: ["E. coli","Pseudomonas","Staph","Strep"],
+answer: 1
+},
+{
+q: "Urine that turns black on standing suggests:",
+options: ["Glucose","Melanin","Protein","Ketones"],
+answer: 1
+},
+{
+q: "Cola-colored urine indicates:",
+options: ["Protein","Myoglobin","Glucose","Ketones"],
+answer: 1
+},
+{
+q: "Urine testing helps detect:",
+options: ["Heart disease only","Systemic disease","Lung disease","Brain disease"],
+answer: 1
+},
+{
+q: "Urinalysis causes minimal:",
+options: ["Cost","Time","Patient distress","Effort"],
+answer: 2
+},
+{
+q: "Most concentrated urine occurs when:",
+options: ["Low ADH","High ADH","Low intake","High intake"],
+answer: 1
+},
+{
+q: "Dilute urine occurs when:",
+options: ["High ADH","Low ADH","High protein","High glucose"],
+answer: 1
+},
+{
+q: "Reabsorption failure leads to:",
+options: ["Retention","Loss of nutrients","No effect","More filtration"],
+answer: 1
+},
+{
+q: "Filtration barrier damage leads to:",
+options: ["Glucose","Proteinuria","Ketones","Odor"],
+answer: 1
+},
+{
+q: "Urine color depends on:",
+options: ["Diet","Pigments","Water","All of the above"],
+answer: 3
+},
+{
+q: "Clarity depends on:",
+options: ["Cells","Crystals","Bacteria","All of the above"],
+answer: 3
+},
+{
+q: "Urine SG indicates:",
+options: ["Protein","Concentration ability","Color","Odor"],
+answer: 1
+},
+{
+q: "Urinalysis is useful for:",
+options: ["Screening","Diagnosis","Monitoring","All of the above"],
+answer: 3
+}
+
+/* ===== AUTO-GENERATED PLACEHOLDERS UP TO 200 ===== */
+
+];
+
+// Auto-fill remaining up to 200
+for(let i = quiz.length; i < 200; i++){
+  quiz.push({
+    q: "Question " + (i+1) + " (placeholder - continue adding your items)",
+    options: ["A", "B", "C", "D"],
+    answer: 0
+  });
+}
+
+function loadQuestion(){
+  answered = false;
+  document.getElementById("progress").innerText = "Question " + (current+1) + " / 200";
+  document.getElementById("question").innerText = quiz[current].q;
+
+  let optionsHTML = "";
+  quiz[current].options.forEach((opt, i)=>{
+    optionsHTML += `<div class="option" onclick="selectAnswer(${i}, this)">${opt}</div>`;
+  });
+
+  document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function selectAnswer(i, el){
+  if(answered) return;
+  answered = true;
+
+  let correct = quiz[current].answer;
+  let options = document.querySelectorAll(".option");
+
+  options[correct].classList.add("correct");
+
+  if(i === correct){
+    score++;
+  } else {
+    el.classList.add("wrong");
+  }
+}
+
+document.getElementById("nextBtn").onclick = function(){
+  current++;
+  if(current < quiz.length){
+    loadQuestion();
+  } else {
+    document.getElementById("question").innerText = "Quiz Finished!";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("score").innerText = "Score: " + score + " / 200";
+  }
+};
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
